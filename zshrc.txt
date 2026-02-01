@@ -1,0 +1,37 @@
+function parse_git_branch() {
+    git branch 2> /dev/null | sed -n -e 's/^\* \(.*\)/[\1]/p'
+}
+
+COLOR_DEF=$'%f'
+COLOR_USR=$'%F{243}'
+COLOR_DIR=$'%F{197}'
+COLOR_GIT=$'%F{39}'
+setopt PROMPT_SUBST
+export PROMPT='${COLOR_USR}%n ${COLOR_DIR}%~ ${COLOR_GIT}$(parse_git_branch)${COLOR_DEF} $ '
+####################### Git Alias
+alias gs="git status"
+alias ga="git add"
+alias gaa="git add ."
+alias gau="git add -u"
+alias gc="git commit -m"
+alias gca="git commit -am"
+alias gb="git branch"
+alias gbd="git branch -d"
+alias gbdd="git branch -D"
+alias gco="git checkout"
+alias gcob="git checkout -b"
+alias gt="git stash -m"
+alias gta="git stash apply"
+alias gm="git merge"
+alias gabl="git for-each-ref --sort=committerdate refs/heads/ 
+--format='%(HEAD) %(color:yellow)%(refname:short)%(color:reset) - 
+%(color:red)%(objectname:short)%(color:reset) - %(contents:subject) - 
+%(authorname) (%(color:green)%(committerdate:relative)%(color:reset))'"
+alias gl="git log --oneline --decorate --graph"
+alias glog="git log --color --graph --pretty=format:'%Cred%h%Creset 
+-%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' 
+--abbrev-commit --"
+alias glga="git log --graph --oneline --all --decorate"
+alias gc="git commit"
+alias gd="git diff"
+######################
